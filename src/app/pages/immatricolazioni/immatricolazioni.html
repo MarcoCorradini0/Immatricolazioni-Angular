@@ -1,0 +1,89 @@
+<h1>Immatricolazioni</h1>
+
+<!-- ================= FORM ================= -->
+<form (ngSubmit)="save()" class="form">
+        <h3>Inserimento nuova immatricolazione</h3>
+
+        <label>Targa</label>
+        <input [(ngModel)]="form.targa" name="targa" placeholder="AB123CD">
+        <br>
+
+        <label>Telaio</label>
+        <input [(ngModel)]="form.numeroTelaio" name="numeroTelaio">
+        <br>
+
+        <label>Data immatricolazione</label>
+        <input [(ngModel)]="form.dataImmatricolazione" name="dataImmatricolazione" type="date">
+        <br>
+
+        <label>Comune</label>
+        <input [(ngModel)]="form.comuneImmatricolazione" name="comuneImmatricolazione">
+        <br>
+
+        <label>Codice Fiscale</label>
+        <input [(ngModel)]="form.codiceFiscaleProprietario" name="codiceFiscaleProprietario">
+        <br>
+
+        <label>Partita IVA</label>
+        <input [(ngModel)]="form.partitaIvaProprietario" name="partitaIvaProprietario">
+        <br>
+
+        <label>Classe veicolo</label>
+        <select [(ngModel)]="form.classeVeicolo" name="classeVeicolo">
+                <option value="L">L</option>
+                <option value="M">M</option>
+                <option value="N">N</option>
+                <option value="O">O</option>
+        </select>
+        <br>
+
+        <label>Scadenza revisione</label>
+        <input [(ngModel)]="form.scadenzaRevisione" name="scadenzaRevisione" type="date">
+        <br>
+
+        <button type="submit">Salva</button>
+</form>
+
+<hr>
+
+<!-- ================= RICERCA ================= -->
+<section>
+        <h3>Ricerca</h3>
+
+        <input [(ngModel)]="searchTarga" name="searchTarga" placeholder="Cerca per targa">
+
+        <input [(ngModel)]="searchProprietario" name="searchProprietario" placeholder="CF o P.IVA">
+
+        <button type="button" (click)="search()">Cerca</button>
+        <button type="button" (click)="reset()">Reset</button>
+</section>
+
+<hr>
+
+<!-- ================= TABELLA ================= -->
+<table border="1" width="100%">
+        <thead>
+                <tr>
+                        <th>Targa</th>
+                        <th>Telaio</th>
+                        <th>Comune</th>
+                        <th>Classe</th>
+                        <th>Revisione</th>
+                        <th>Azioni</th>
+                </tr>
+        </thead>
+        <tbody>
+                @for (i of list; track i.id) {
+                <tr>
+                        <td>{{ i.targa }}</td>
+                        <td>{{ i.numeroTelaio }}</td>
+                        <td>{{ i.comuneImmatricolazione }}</td>
+                        <td>{{ i.classeVeicolo }}</td>
+                        <td>{{ i.scadenzaRevisione }}</td>
+                        <td>
+                                <button (click)="delete(i.id)">Elimina</button>
+                        </td>
+                </tr>
+                }
+        </tbody>
+</table>

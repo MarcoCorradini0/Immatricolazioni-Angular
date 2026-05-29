@@ -12,19 +12,86 @@ import { ImmatricolazioneService } from '../../services/immatricolazione';
   styleUrl: './immatricolazioni.css',
 })
 export class Immatricolazioni implements OnInit {
-  immatricolazioni: Immatricolazione[]=[];
 
-  form: Immatricolazione=this.createEmptyForm();
+  list: Immatricolazione[] = [];
+  searchTarga = '';
+  searchProprietario = '';
+  form: Immatricolazione = this.empty();
 
-  constructor(private service: ImmatricolazioneService){}
+  constructor(private service: ImmatricolazioneService) { }
 
-  ngOnInit(): void{
-    this.loadData();
+  ngOnInit(): void {
+    this.loadAll();
   }
 
-  private createEmptyForm(): Immatricolazione{
+  // ================= LOAD =================
+  loadAll() {
+    this.service.getAll().subscribe({
+      next: res => {
+        this.list = res;
+        console.log('LOAD ok', res);
+      },
+      error: err => {
+        this.list = [];
+        console.log('LOAD ERROR', err);
+      }
+    });
+  }
+
+  // ================= SEARCH =================
+  search() {
+    const t = this.searchTarga.trim();
+    const p = this.searchProprietario.trim();
+
+    if (!t && !p) {
+      this.loadAll();
+      return;
+    }
+    const params: any = {};
+
+    if (t) params.targa = t;
+    if (p) params.owner = p;
+
+    this.service.searchByFilters(params).subscribe({
+      next: res => this.list = res,
+      error: err => {
+        console.error(err);
+        this.list = [];
+      }
+    });
+  }
+
+  // ================= RESET =================
+  reset() {
+    this.searchTarga = '';
+    this.searchProprietario = '';
+    this.loadAll();
+  }
+
+  // ================= SAVE =================
+  save() {
+    this.service.create(this.form).subscribe({
+      next: () => {
+        this.loadAll();
+        this.form = this.empty();
+      },
+      error: err => console.error(err)
+    });
+  }
+
+  // ================= DELETE =================
+  delete(id?: number) {
+    if (!id) return;
+
+    this.service.delete(id).subscribe({
+      next: () => this.loadAll()
+    });
+  }
+
+  // ================= EMPTY FORM =================
+  private empty(): Immatricolazione {
     return {
-      targa:'',
+      targa: '',
       numeroTelaio: '',
       dataImmatricolazione: '',
       comuneImmatricolazione: '',
@@ -34,27 +101,5 @@ export class Immatricolazioni implements OnInit {
       scadenzaRevisione: '',
       radiato: false
     };
-  }
-
-  loadData(){
-    this.service.getAll().subscribe({
-      next: res=>this.immatricolazioni=res
-    });
-  }
-
-  save(){
-    this.service.create(this.form).subscribe({
-      next: ()=>{
-        this.loadData();
-        this.form=this.createEmptyForm();
-      }
-    });
-  }
-
-  delete(id?: number){
-    if(!id) return;
-    this.service.delete(id).subscribe({
-      next: ()=>this.loadData()
-    });
   }
 }
