@@ -4,32 +4,32 @@
 <form (ngSubmit)="save()" class="form">
         <h3>Inserimento nuova immatricolazione</h3>
 
-        <label>Targa</label>
+        <label for="targa">Targa</label>
         <input [(ngModel)]="form.targa" name="targa" placeholder="AB123CD">
         <br>
 
-        <label>Telaio</label>
-        <input [(ngModel)]="form.numeroTelaio" name="numeroTelaio">
+        <label for="Telaio">Telaio</label>
+        <input [(ngModel)]="form.numeroTelaio" name="numeroTelaio" id="Telaio">
         <br>
 
-        <label>Data immatricolazione</label>
-        <input [(ngModel)]="form.dataImmatricolazione" name="dataImmatricolazione" type="date">
+        <label for="dataImmatricolazione">Data immatricolazione</label>
+        <input [(ngModel)]="form.dataImmatricolazione" name="dataImmatricolazione" type="date" id="dataImmatricolazione">
         <br>
 
-        <label>Comune</label>
-        <input [(ngModel)]="form.comuneImmatricolazione" name="comuneImmatricolazione">
+        <label for="comuneImmatricolazione">Comune</label>
+        <input [(ngModel)]="form.comuneImmatricolazione" name="comuneImmatricolazione" id="comuneImmatricolazione">
         <br>
 
-        <label>Codice Fiscale</label>
-        <input [(ngModel)]="form.codiceFiscaleProprietario" name="codiceFiscaleProprietario">
+        <label for="codiceFiscaleProprietario">Codice Fiscale</label>
+        <input [(ngModel)]="form.codiceFiscaleProprietario" name="codiceFiscaleProprietario" id="codiceFiscaleProprietario">
         <br>
 
-        <label>Partita IVA</label>
-        <input [(ngModel)]="form.partitaIvaProprietario" name="partitaIvaProprietario">
+        <label for="partitaIvaProprietario">Partita IVA</label>
+        <input [(ngModel)]="form.partitaIvaProprietario" name="partitaIvaProprietario" id="partitaIvaProprietario">
         <br>
 
-        <label>Classe veicolo</label>
-        <select [(ngModel)]="form.classeVeicolo" name="classeVeicolo">
+        <label for="classeVeicolo">Classe veicolo</label>
+        <select [(ngModel)]="form.classeVeicolo" name="classeVeicolo" id="classeVeicolo">
                 <option value="L">L</option>
                 <option value="M">M</option>
                 <option value="N">N</option>
@@ -37,8 +37,8 @@
         </select>
         <br>
 
-        <label>Scadenza revisione</label>
-        <input [(ngModel)]="form.scadenzaRevisione" name="scadenzaRevisione" type="date">
+        <label for="scadenzaRevisione">Scadenza revisione</label>
+        <input [(ngModel)]="form.scadenzaRevisione" name="scadenzaRevisione" type="date" id="scadenzaRevisione">
         <br>
 
         <button type="submit">Salva</button>
